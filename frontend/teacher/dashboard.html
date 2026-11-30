@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendGPS - Giáo viên</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+    <div class="app-layout">
+
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">GPS</div>
+                <h2>AttendGPS</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="dashboard.html">Tổng quan</a>
+                <a class="nav-link" href="classes.html">Quản lý lớp học</a>
+                <a class="nav-link" href="rooms.html">Quản lý phòng học</a>
+                <a class="nav-link" href="sessions.html">Quản lý buổi học</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">Đăng xuất</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Tổng quan</h1>
+                    <p>Hệ thống quản lý điểm danh bằng GPS</p>
+                </div>
+
+                <div class="user-info">
+                    <span>Giáo viên</span>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Xin chào, Giáo viên!</h2>
+                <p>Quản lý lớp học và theo dõi tình hình điểm danh tại đây.</p>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Tổng số lớp học</p>
+                    <h2 id="totalClasses">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Tổng số phòng học</p>
+                    <h2 id="totalRooms">--</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Buổi học đang mở</p>
+                    <h2 id="activeSessions">--</h2>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Chức năng quản lý</h2>
+
+                <div class="feature-grid">
+                    <a href="classes.html" class="feature-card">
+                        <h3>Quản lý lớp học</h3>
+                        <p>Tạo lớp học và quản lý danh sách sinh viên.</p>
+                    </a>
+
+                    <a href="rooms.html" class="feature-card">
+                        <h3>Quản lý phòng học</h3>
+                        <p>Thiết lập tọa độ GPS và bán kính điểm danh.</p>
+                    </a>
+
+                    <a href="sessions.html" class="feature-card">
+                        <h3>Quản lý buổi học</h3>
+                        <p>Mở, đóng buổi học và theo dõi điểm danh.</p>
+                    </a>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/app.js"></script>
+</body>
+</html>

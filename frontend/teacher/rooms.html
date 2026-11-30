@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendGPS - Quản lý phòng học</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GPS</div>
+            <h2>AttendGPS</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="dashboard.html">Tổng quan</a>
+            <a class="nav-link" href="classes.html">Quản lý lớp học</a>
+            <a class="nav-link active" href="rooms.html">Quản lý phòng học</a>
+            <a class="nav-link" href="sessions.html">Quản lý buổi học</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Đăng xuất</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Quản lý phòng học</h1>
+                <p>Thiết lập vị trí GPS và bán kính điểm danh</p>
+            </div>
+            <div class="user-info">Giáo viên</div>
+        </header>
+
+        <section class="content-section">
+            <h2>Thêm phòng học</h2>
+
+            <form id="createRoomForm" class="stat-card">
+                <div class="form-group">
+                    <label for="roomName">Tên phòng học</label>
+                    <input
+                        type="text"
+                        id="roomName"
+                        placeholder="Ví dụ: B1-101"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="latitude">Vĩ độ (Latitude)</label>
+                    <input
+                        type="number"
+                        id="latitude"
+                        step="any"
+                        min="-90"
+                        max="90"
+                        placeholder="Ví dụ: 10.7721"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="longitude">Kinh độ (Longitude)</label>
+                    <input
+                        type="number"
+                        id="longitude"
+                        step="any"
+                        min="-180"
+                        max="180"
+                        placeholder="Ví dụ: 106.6578"
+                        required
+                    >
+                </div>
+<div class="form-group">
+   <button
+    type="button"
+    id="getRoomLocationButton"
+    class="gps-button"
+>
+        <span> Lấy vị trí hiện tại (GPS)</span>
+    </button>
+    <p id="roomLocationMessage"></p>
+</div>
+                <div class="form-group">
+                    <label for="allowedRadius">Bán kính điểm danh (mét)</label>
+                    <input
+                        type="number"
+                        id="allowedRadius"
+                        min="1"
+                        step="1"
+                        value="50"
+                        required
+                    >
+                </div>
+
+                <div id="roomMessage" class="message"></div>
+
+                <button type="submit" id="createRoomButton">
+                    Thêm phòng học
+                </button>
+            </form>
+        </section>
+
+        
+<section class="content-section" id="editRoomSection" style="margin-top: 30px; display: none;">
+    <h2>Chỉnh sửa phòng học</h2>
+
+    <form id="editRoomForm" class="stat-card">
+        <input type="hidden" id="editRoomId">
+
+        <div class="form-group">
+            <label for="editRoomName">Tên phòng</label>
+            <input type="text" id="editRoomName" required>
+        </div>
+
+        <div class="form-group">
+            <label for="editLatitude">Vĩ độ</label>
+            <input type="number" id="editLatitude" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label for="editLongitude">Kinh độ</label>
+            <input type="number" id="editLongitude" step="any" required>
+        </div>
+
+        <div class="form-group">
+            <label for="editAllowedRadius">Bán kính (m)</label>
+            <input type="number" id="editAllowedRadius" min="1" required>
+        </div>
+
+        <div id="editRoomMessage" class="message"></div>
+
+        <button type="submit" id="updateRoomButton">Lưu thay đổi</button>
+        <button type="button" id="cancelEditButton" style="margin-top: 10px; background: #64748b;">
+            Hủy
+        </button>
+    </form>
+</section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Danh sách phòng học</h2>
+
+            <div id="roomListMessage" class="message"></div>
+
+            <div class="stat-card" style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên phòng</th>
+                            <th>Vĩ độ</th>
+                            <th>Kinh độ</th>
+                           <th>Bán kính (m)</th>
+<th>ID</th>
+<th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roomTableBody">
+                        <tr>
+<td colspan="7">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/rooms.js"></script>
+</body>
+</html>

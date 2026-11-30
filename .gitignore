@@ -1,0 +1,25 @@
+﻿# Database
+*.db
+*.db-shm
+*.db-wal
+
+# Executables
+*.exe
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Backups
+backup/
+**/backup/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Editor and OS
+.vscode/
+.DS_Store
+Thumbs.db

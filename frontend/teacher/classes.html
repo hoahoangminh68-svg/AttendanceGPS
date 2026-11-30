@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendGPS - Quản lý lớp học</title>
+   <link rel="stylesheet" href="../css/style.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GPS</div>
+            <h2>AttendGPS</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="dashboard.html">Tổng quan</a>
+            <a class="nav-link active" href="classes.html">Quản lý lớp học</a>
+            <a class="nav-link" href="rooms.html">Quản lý phòng học</a>
+            <a class="nav-link" href="sessions.html">Quản lý buổi học</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Đăng xuất</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Quản lý lớp học</h1>
+                <p>Tạo và quản lý các lớp học của bạn</p>
+            </div>
+            <div class="user-info">Giáo viên</div>
+        </header>
+
+        <section class="content-section">
+            <h2>Tạo lớp học mới</h2>
+
+            <form id="createClassForm" class="stat-card">
+                <div class="form-group">
+                    <label for="className">Tên lớp học</label>
+                    <input
+                        type="text"
+                        id="className"
+                        placeholder="Ví dụ: Lớp 01 - Kỹ thuật số"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="subjectName">Tên môn học</label>
+                    <input
+                        type="text"
+                        id="subjectName"
+                        placeholder="Ví dụ: Kỹ thuật số"
+                        required
+                    >
+                </div>
+
+                <div id="classMessage" class="message"></div>
+
+                <button type="submit" id="createClassButton">
+                    Tạo lớp học
+                </button>
+            </form>
+        </section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Danh sách lớp học</h2>
+
+            <div id="classListMessage" class="message"></div>
+
+            <div class="stat-card">
+    <div class="table-container">
+        <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>Tên lớp học</th>
+                            <th>Môn học</th>
+                            <th>Mã lớp</th>
+                        </tr>
+                    </thead>
+                    <tbody id="classTableBody">
+                        <tr>
+                            <td colspan="4">Đang tải dữ liệu...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Ghi danh sinh viên vào lớp</h2>
+
+            <form id="enrollForm" class="stat-card">
+                <div class="form-group">
+                    <label for="enrollClass">Chọn lớp học</label>
+                    <select id="enrollClass" required>
+                        <option value="">-- Chọn lớp học --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="studentCode">Mã số sinh viên</label>
+                    <input
+                        type="text"
+                        id="studentCode"
+                        placeholder="Nhập MSSV sinh viên"
+                        required
+                    >
+                </div>
+
+                <div id="enrollMessage" class="message"></div>
+
+                <button type="submit" id="enrollButton">
+                    Thêm sinh viên
+                </button>
+            </form>
+        </section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Danh sách sinh viên trong lớp</h2>
+
+            <div class="form-group">
+                <label for="viewClass">Chọn lớp để xem sinh viên</label>
+                <select id="viewClass">
+                    <option value="">-- Chọn lớp học --</option>
+                </select>
+            </div>
+
+            <div id="studentListMessage" class="message"></div>
+
+            <div class="stat-card" style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>STT</th>
+                            <th>MSSV</th>
+                            <th>Họ và tên</th>
+                            <th>Email</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody">
+                        <tr>
+                            <td colspan="4">Chọn lớp để xem danh sách</td>
+                        </tr>
+                    </tbody>
+                     </table>
+    </div>
+</div>
+        </section>
+
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/classes.js"></script>
+</body>
+</html>

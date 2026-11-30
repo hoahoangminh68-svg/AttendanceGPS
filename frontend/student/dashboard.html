@@ -1,0 +1,84 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendGPS - Sinh viên</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+    <div class="app-layout">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-icon">GPS</div>
+                <h2>AttendGPS</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a class="nav-link active" href="dashboard.html">Tổng quan</a>
+                <a class="nav-link" href="attendance.html">Điểm danh GPS</a>
+            </nav>
+
+            <button id="logoutButton" class="logout-button">Đăng xuất</button>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Tổng quan</h1>
+                    <p>Quản lý buổi học và điểm danh bằng GPS</p>
+                </div>
+                <div class="user-info">
+                    <span>Sinh viên</span>
+                </div>
+            </header>
+
+            <section class="welcome-section">
+                <h2>Xin chào, Sinh viên!</h2>
+                <p>Chọn buổi học đang mở để thực hiện điểm danh GPS.</p>
+            </section>
+
+            <section class="stats-grid">
+                <div class="stat-card">
+                    <p>Buổi học đang mở</p>
+                    <h2 id="openSessionCount">0</h2>
+                </div>
+            </section>
+
+            <section class="content-section">
+                <h2>Buổi học có thể điểm danh</h2>
+
+                <div class="section-header">
+                    <p id="sessionMessage"></p>
+                    <button id="refreshButton" type="button">Làm mới</button>
+                </div>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Môn học</th>
+                                <th>Lớp</th>
+                                <th>Phòng học</th>
+                                <th>Thời gian mở</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="sessionTableBody">
+                            <tr>
+                                <td colspan="7">Đang tải dữ liệu...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/api.js"></script>
+    <script src="../js/student.js"></script>
+</body>
+</html>

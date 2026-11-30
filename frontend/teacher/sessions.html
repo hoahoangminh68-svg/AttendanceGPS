@@ -1,0 +1,156 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AttendGPS - Quản lý buổi học</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="brand-icon">GPS</div>
+            <h2>AttendGPS</h2>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a class="nav-link" href="dashboard.html">Tổng quan</a>
+            <a class="nav-link" href="classes.html">Quản lý lớp học</a>
+            <a class="nav-link" href="rooms.html">Quản lý phòng học</a>
+            <a class="nav-link active" href="sessions.html">Quản lý buổi học</a>
+        </nav>
+
+        <button id="logoutButton" class="logout-button">Đăng xuất</button>
+    </aside>
+
+    <main class="main-content">
+        <header class="topbar">
+            <div>
+                <h1>Quản lý buổi học</h1>
+                <p>Tạo và quản lý các phiên điểm danh GPS</p>
+            </div>
+            <div class="user-info">Giáo viên</div>
+        </header>
+
+        <section class="content-section">
+            <h2>Tạo buổi học mới</h2>
+
+            <form id="createSessionForm" class="stat-card">
+                <div class="form-group">
+                    <label for="classSelect">Chọn lớp học</label>
+                    <select id="classSelect" required>
+                        <option value="">Đang tải lớp học...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="roomSelect">Chọn phòng học</label>
+                    <select id="roomSelect" required>
+                        <option value="">Đang tải phòng học...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="scheduleMode">Hình thức mở điểm danh</label>
+                    <select id="scheduleMode">
+                        <option value="immediate">Mở ngay</option>
+                        <option value="scheduled">Lên lịch tự động</option>
+                    </select>
+                </div>
+
+                <div id="scheduleFields" hidden>
+                    <div class="form-group">
+                        <label for="scheduledStart">Thời gian bắt đầu</label>
+                        <input type="datetime-local" id="scheduledStart">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="checkinDeadline">Hạn cuối điểm danh</label>
+                        <input type="datetime-local" id="checkinDeadline">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scheduledEnd">Thời gian kết thúc buổi học</label>
+                        <input type="datetime-local" id="scheduledEnd">
+                    </div>
+
+                    <p class="form-hint">
+                        Hệ thống tự mở buổi học, kết thúc thời gian điểm danh
+                        và đóng buổi học theo lịch đã đặt.
+                    </p>
+                </div>
+
+                <div id="sessionMessage" class="message"></div>
+
+                <button type="submit" id="createSessionButton">
+                    Tạo buổi học
+                </button>
+            </form>
+        </section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Danh sách buổi học</h2>
+
+            <div id="sessionListMessage" class="message"></div>
+
+            <div class="stat-card" style="overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Lớp học</th>
+                            <th>Phòng học</th>
+                            <th>Thời gian</th>
+                            <th>Trạng thái</th>
+                            <th>Thao tác</th>
+                        </tr>
+                    </thead>
+                    <tbody id="sessionTableBody">
+                        <tr>
+                            <td colspan="6">Đang tải...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="content-section" style="margin-top: 35px;">
+            <h2>Chi tiết điểm danh</h2>
+            <p id="attendanceMessage">Chọn một buổi học để xem thống kê.</p>
+
+            <div class="stat-card" id="attendanceStatistics">
+                Chưa có dữ liệu.
+            </div>
+
+            <div class="stat-card" style="margin-top: 15px; overflow-x: auto;">
+                <table class="data-table">
+                   <thead>
+    <tr>
+        <th>Mã sinh viên</th>
+        <th>Họ và tên</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+        <th>Khoảng cách vào (m)</th>
+        <th>Khoảng cách ra (m)</th>
+        <th>Trạng thái</th>
+    </tr>
+</thead>
+
+<tbody id="attendanceTableBody">
+    <tr>
+        <td colspan="7">Chưa chọn buổi học.</td>
+    </tr>
+</tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="../js/api.js"></script>
+<script src="../js/sessions.js"></script>
+</body>
+</html>
